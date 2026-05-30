@@ -1,0 +1,616 @@
+/* ================================================================
+   KisanSaathi — Global Styles & Utility Classes
+   Import this in your main entry (e.g. index.css or App.css)
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Lato:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────────────────────
+   CSS CUSTOM PROPERTIES (Design Tokens)
+   ────────────────────────────────────────────────────────────── */
+:root {
+  /* Primary Brand */
+  --color-primary:        #2d9b2d;
+  --color-primary-hover:  #1f7c1f;
+  --color-primary-light:  #d9f2d9;
+  --color-accent:         #7bcf2a;
+  --color-accent-hover:   #60b01a;
+  --color-muted:          #82b763;
+
+  /* Earthy Secondaries */
+  --color-earth:          #b07540;
+  --color-earth-light:    #f2e8d9;
+  --color-straw:          #d4ae50;
+  --color-straw-light:    #faf5e4;
+  --color-sky:            #0e98de;
+  --color-sky-light:      #daf0fd;
+
+  /* Backgrounds */
+  --bg-base:              #fdfcf7;
+  --bg-surface:           #ffffff;
+  --bg-muted:             #f8f7f5;
+  --bg-dark:              #0a300a;
+
+  /* Text */
+  --text-primary:         #3d3a35;
+  --text-secondary:       #6e6960;
+  --text-muted:           #a39e97;
+  --text-inverse:         #ffffff;
+  --text-brand:           #1f7c1f;
+  --text-accent:          #498c12;
+
+  /* Borders */
+  --border-light:         #dbd9d5;
+  --border-base:          #c2bfb9;
+  --border-brand:         #4db54d;
+
+  /* Fonts */
+  --font-display:         'Playfair Display', Georgia, serif;
+  --font-body:            'DM Sans', 'Segoe UI', sans-serif;
+  --font-accent:          'Lato', sans-serif;
+  --font-mono:            'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Shadows */
+  --shadow-xs:   0 1px 2px 0 rgba(10, 48, 10, 0.06);
+  --shadow-sm:   0 2px 4px 0 rgba(10, 48, 10, 0.08);
+  --shadow-md:   0 4px 12px 0 rgba(10, 48, 10, 0.10);
+  --shadow-lg:   0 8px 24px 0 rgba(10, 48, 10, 0.12);
+  --shadow-glow: 0 0 20px rgba(45, 155, 45, 0.35);
+
+  /* Radii */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   0.75rem;
+  --radius-xl:   1rem;
+  --radius-2xl:  1.25rem;
+  --radius-3xl:  1.5rem;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --transition-base:   all 0.25s ease;
+  --transition-spring: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   BASE RESETS & DEFAULTS
+   ────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    line-height: 1.5;
+    font-size: 1rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  h1 { font-size: clamp(2rem, 5vw, 3.75rem); }
+  h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+  h3 { font-size: clamp(1.25rem, 3vw, 1.875rem); }
+  h4 { font-size: 1.25rem; }
+  h5 { font-size: 1.125rem; }
+  h6 { font-size: 1rem; }
+
+  p { line-height: 1.65; color: var(--text-secondary); }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  a:hover { color: var(--color-primary-hover); }
+
+  ::selection {
+    background-color: var(--color-primary-light);
+    color: var(--text-brand);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-muted); }
+  ::-webkit-scrollbar-thumb { background: var(--color-muted); border-radius: var(--radius-pill); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   COMPONENT LAYER — Buttons, Cards, Inputs, Badges
+   ────────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── BUTTONS ──────────────────────────────────────────────── */
+
+  /* Base button (apply to all buttons) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-accent font-semibold
+           transition-all duration-200 cursor-pointer select-none
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .btn:disabled {
+    @apply opacity-50 cursor-not-allowed pointer-events-none;
+  }
+
+  /* Sizes */
+  .btn-xs  { @apply px-3 py-1.5 text-xs; }
+  .btn-sm  { @apply px-4 py-2 text-sm; }
+  .btn-md  { @apply px-6 py-2.5 text-base; }
+  .btn-lg  { @apply px-8 py-3 text-md; }
+  .btn-xl  { @apply px-10 py-4 text-lg; }
+
+  /* Primary — Forest Green solid */
+  .btn-primary {
+    @apply btn btn-md text-white;
+    background-color: var(--color-primary);
+    box-shadow: 0 2px 8px rgba(45, 155, 45, 0.30);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary { --tw-ring-color: #2d9b2d; }
+
+  /* Secondary — Earth Brown */
+  .btn-secondary {
+    @apply btn btn-md text-white;
+    background-color: var(--color-earth);
+    box-shadow: 0 2px 8px rgba(112, 72, 40, 0.25);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background-color: #8f5d31;
+    transform: translateY(-1px);
+  }
+  .btn-secondary { --tw-ring-color: #b07540; }
+
+  /* Accent — Leaf Green */
+  .btn-accent {
+    @apply btn btn-md;
+    background-color: var(--color-accent);
+    color: #0a300a;
+    box-shadow: 0 2px 8px rgba(123, 207, 42, 0.30);
+  }
+  .btn-accent:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-1px);
+  }
+
+  /* Outline — Primary */
+  .btn-outline {
+    @apply btn btn-md;
+    color: var(--color-primary);
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+    transform: translateY(-1px);
+  }
+
+  /* Ghost — transparent, subtle hover */
+  .btn-ghost {
+    @apply btn btn-md;
+    color: var(--color-primary);
+    background-color: transparent;
+    border: none;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+  }
+
+  /* Danger */
+  .btn-danger {
+    @apply btn btn-md text-white;
+    background-color: #d94f4f;
+    box-shadow: 0 2px 8px rgba(217, 79, 79, 0.25);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background-color: #b83d3d;
+    transform: translateY(-1px);
+  }
+
+  /* Sky Blue */
+  .btn-sky {
+    @apply btn btn-md text-white;
+    background-color: var(--color-sky);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-sky:hover:not(:disabled) {
+    background-color: #0278b5;
+    transform: translateY(-1px);
+  }
+
+  /* Icon-only button */
+  .btn-icon {
+    @apply btn p-2.5;
+    border-radius: var(--radius-lg);
+  }
+
+  /* ── CARDS ────────────────────────────────────────────────── */
+
+  /* Base card */
+  .card {
+    @apply relative overflow-hidden;
+    background-color: var(--bg-surface);
+    border-radius: var(--radius-3xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    transition: var(--transition-base);
+  }
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  /* Card paddings */
+  .card-sm  { @apply p-4; }
+  .card-md  { @apply p-6; }
+  .card-lg  { @apply p-8; }
+
+  /* Elevated card */
+  .card-elevated {
+    @apply card;
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+  .card-elevated:hover { box-shadow: var(--shadow-xl); }
+
+  /* Glass card */
+  .card-glass {
+    @apply relative overflow-hidden;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-3xl);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Green tinted card */
+  .card-forest {
+    @apply card;
+    background: linear-gradient(135deg, #f0faf0, #ffffff);
+    border-color: var(--color-primary-light);
+  }
+  .card-forest:hover { border-color: var(--border-brand); }
+
+  /* Earth / warm card */
+  .card-earth {
+    @apply card;
+    background: linear-gradient(135deg, #faf6f1, #ffffff);
+    border-color: #e5cfb2;
+  }
+
+  /* Dark card */
+  .card-dark {
+    @apply card;
+    background-color: var(--bg-dark);
+    border-color: #166016;
+    color: var(--text-inverse);
+  }
+  .card-dark:hover { border-color: var(--color-primary); }
+
+  /* Stat card */
+  .card-stat {
+    @apply card card-md flex flex-col gap-1;
+  }
+  .card-stat-value {
+    @apply font-display font-bold text-3xl;
+    color: var(--color-primary);
+  }
+  .card-stat-label {
+    @apply text-sm font-accent;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── INPUTS ───────────────────────────────────────────────── */
+
+  /* Base input */
+  .input {
+    @apply w-full font-body text-base transition-all duration-200;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-base);
+    border-radius: var(--radius-lg);
+    padding: 0.625rem 0.875rem;
+    box-shadow: var(--shadow-xs);
+  }
+  .input::placeholder { color: var(--text-muted); }
+  .input:hover { border-color: var(--color-muted); }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(45, 155, 45, 0.15);
+  }
+  .input:disabled {
+    background-color: var(--bg-muted);
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+
+  /* Input sizes */
+  .input-sm  { @apply text-sm; padding: 0.4rem 0.75rem; }
+  .input-lg  { @apply text-md; padding: 0.875rem 1rem; border-radius: var(--radius-xl); }
+
+  /* Input states */
+  .input-error {
+    border-color: #d94f4f !important;
+    box-shadow: 0 0 0 3px rgba(217, 79, 79, 0.12) !important;
+  }
+  .input-success {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px rgba(45, 155, 45, 0.12) !important;
+  }
+
+  /* Input with icon */
+  .input-group {
+    @apply relative;
+  }
+  .input-group .input {
+    @apply pl-10;
+  }
+  .input-group-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none;
+    color: var(--text-muted);
+  }
+  .input-group-right .input { @apply pr-10; }
+  .input-group-icon-right {
+    @apply absolute right-3 top-1/2 -translate-y-1/2;
+    color: var(--text-muted);
+  }
+
+  /* Select */
+  .select {
+    @apply input appearance-none cursor-pointer pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2388837b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+  }
+
+  /* Textarea */
+  .textarea {
+    @apply input resize-y;
+    min-height: 6rem;
+    line-height: 1.65;
+  }
+
+  /* Checkbox / Radio (custom) */
+  .checkbox {
+    @apply w-4 h-4 rounded cursor-pointer;
+    accent-color: var(--color-primary);
+    border: 1.5px solid var(--border-base);
+  }
+
+  /* Label */
+  .label {
+    @apply block text-sm font-accent font-semibold mb-1.5;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+  }
+  .label-hint {
+    @apply text-xs mt-1;
+    color: var(--text-muted);
+  }
+  .label-error {
+    @apply text-xs mt-1 font-accent;
+    color: #d94f4f;
+  }
+
+  /* Form field wrapper */
+  .field { @apply flex flex-col gap-0; }
+
+  /* ── BADGES ───────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 font-accent font-semibold text-xs;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .badge-green {
+    @apply badge;
+    background-color: var(--color-primary-light);
+    color: var(--text-brand);
+  }
+  .badge-leaf {
+    @apply badge;
+    background-color: #e0f7c8;
+    color: #386b0e;
+  }
+  .badge-earth {
+    @apply badge;
+    background-color: #f2e8d9;
+    color: #704828;
+  }
+  .badge-sky {
+    @apply badge;
+    background-color: #daf0fd;
+    color: #045f93;
+  }
+  .badge-straw {
+    @apply badge;
+    background-color: #faf5e4;
+    color: #8f7020;
+  }
+  .badge-muted {
+    @apply badge;
+    background-color: var(--bg-muted);
+    color: var(--text-secondary);
+  }
+
+  /* ── DIVIDERS ─────────────────────────────────────────────── */
+  .divider {
+    @apply w-full h-px my-4;
+    background: linear-gradient(to right, transparent, var(--border-light), transparent);
+  }
+  .divider-brand {
+    @apply w-16 h-1 rounded-pill;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  }
+
+  /* ── CHIP / TAG ───────────────────────────────────────────── */
+  .chip {
+    @apply inline-flex items-center gap-1.5 text-sm font-accent px-3 py-1 cursor-pointer transition-all duration-200;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-base);
+    color: var(--text-secondary);
+    background: transparent;
+  }
+  .chip:hover {
+    border-color: var(--color-primary);
+    color: var(--text-brand);
+    background-color: var(--color-primary-light);
+  }
+  .chip-active {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    color: var(--text-brand);
+  }
+
+  /* ── AVATAR ───────────────────────────────────────────────── */
+  .avatar {
+    @apply inline-flex items-center justify-center font-accent font-bold overflow-hidden flex-shrink-0;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: white;
+    border-radius: 50%;
+  }
+  .avatar-sm  { @apply w-8 h-8 text-xs; }
+  .avatar-md  { @apply w-10 h-10 text-sm; }
+  .avatar-lg  { @apply w-14 h-14 text-base; }
+  .avatar-xl  { @apply w-20 h-20 text-xl; }
+
+  /* ── SKELETON / LOADING ───────────────────────────────────── */
+  .skeleton {
+    @apply rounded-md animate-pulse;
+    background: linear-gradient(90deg, #e5f0dc 25%, #d9f2d9 50%, #e5f0dc 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ── TOOLTIP ──────────────────────────────────────────────── */
+  .tooltip {
+    @apply relative inline-flex;
+  }
+  .tooltip-content {
+    @apply absolute z-50 px-3 py-1.5 text-xs font-accent text-white rounded-lg
+           whitespace-nowrap pointer-events-none opacity-0 transition-opacity duration-200
+           bottom-full left-1/2 -translate-x-1/2 mb-2;
+    background-color: #3d3a35;
+    box-shadow: var(--shadow-md);
+  }
+  .tooltip:hover .tooltip-content { @apply opacity-100; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   UTILITY LAYER — agri-specific helpers
+   ────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Text helpers */
+  .text-brand     { color: var(--text-brand); }
+  .text-brand-muted { color: var(--color-muted); }
+
+  /* Font family shortcuts */
+  .font-display   { font-family: var(--font-display); }
+  .font-body      { font-family: var(--font-body); }
+  .font-accent    { font-family: var(--font-accent); }
+  .font-mono      { font-family: var(--font-mono); }
+
+  /* Surface helpers */
+  .surface        { background-color: var(--bg-surface); }
+  .surface-muted  { background-color: var(--bg-muted); }
+  .surface-base   { background-color: var(--bg-base); }
+
+  /* Gradient shorthands */
+  .gradient-field   { background-image: linear-gradient(135deg, #f0faf0 0%, #faf5e4 50%, #daf0fd 100%); }
+  .gradient-forest  { background-image: linear-gradient(135deg, #0a300a 0%, #2d9b2d 100%); }
+  .gradient-leaf    { background-image: linear-gradient(135deg, #2d9b2d 0%, #7bcf2a 100%); }
+  .gradient-harvest { background-image: linear-gradient(135deg, #2d9b2d 0%, #d4ae50 100%); }
+  .gradient-dew     { background-image: linear-gradient(180deg, #f0faf0 0%, #ffffff 100%); }
+
+  /* Shadow shorthands */
+  .shadow-brand   { box-shadow: var(--shadow-glow); }
+  .shadow-earth   { box-shadow: 0 4px 16px 0 rgba(112, 72, 40, 0.15); }
+
+  /* Border helpers */
+  .border-brand   { border-color: var(--color-primary) !important; }
+  .border-light   { border-color: var(--border-light); }
+
+  /* Radius shortcuts */
+  .rounded-pill   { border-radius: var(--radius-pill); }
+  .rounded-leaf   { border-radius: 0 1.5rem 0 1.5rem; }
+
+  /* Organic shapes */
+  .clip-leaf {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+
+  /* Section spacing */
+  .section-pad    { @apply py-16 px-4 md:px-8 lg:px-12; }
+  .section-pad-sm { @apply py-10 px-4 md:px-8; }
+  .container-kisan {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Decorative dot pattern */
+  .bg-dots {
+    background-image: radial-gradient(circle, rgba(45,155,45,0.12) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Subtle soil texture */
+  .bg-soil-texture {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(112,72,40,0.03) 2px,
+      rgba(112,72,40,0.03) 4px
+    );
+  }
+
+  /* Text gradient */
+  .text-gradient-green {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-harvest {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-straw));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

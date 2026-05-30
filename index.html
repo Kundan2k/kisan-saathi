@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisanSaathi — Design System Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --p50:#f0faf0;--p100:#d6f5d6;--p200:#aeeaae;--p300:#78d878;--p400:#4cc44c;
+  --p500:#2da832;--p600:#1f8a25;--p700:#166b1b;--p800:#0e4d12;--p900:#072a09;
+  --e50:#faf6f0;--e100:#f2e8d8;--e200:#e3ccb0;--e300:#ceaa82;
+  --e500:#9e6b3a;--e600:#7d5229;--e700:#5e3c1c;
+  --s100:#dceefb;--s500:#2185d4;
+  --n50:#fdfcf8;--n100:#f5f2ea;--n200:#e8e2d4;--n300:#d4ccb8;
+  --n400:#b8ae98;--n500:#8c836e;--n600:#6b6356;--n700:#4a4438;--n800:#2e2a22;
+  --shadow-card: 0 2px 8px rgba(46,42,34,0.08), 0 0 0 1px rgba(46,42,34,0.04);
+  --shadow-md: 0 4px 12px rgba(22,107,27,0.10);
+  --font-display:'Playfair Display',serif;
+  --font-heading:'DM Sans',sans-serif;
+  --font-body:'Nunito',sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--n50);
+  color: var(--n700);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── Layout ── */
+.page { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--p800);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.375rem;
+}
+.page-sub { font-family: var(--font-heading); font-size: 1rem; color: var(--n500); margin-bottom: 3rem; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.section { margin-bottom: 3.5rem; }
+.section-label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p500);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--n800);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 2px solid var(--n200);
+}
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; margin-bottom: 1rem; }
+
+/* ── Color Swatches ── */
+.swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.swatch {
+  width: 56px; height: 56px; border-radius: 10px;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 5px;
+  font-family: var(--font-heading); font-size: 9px; font-weight: 600;
+  color: rgba(255,255,255,0.85); position: relative; overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.07);
+  transition: transform 0.18s;
+}
+.swatch:hover { transform: scale(1.1); }
+.swatch.dark { color: rgba(0,0,0,0.5); }
+
+/* ── Typography specimens ── */
+.type-row { padding: 1rem 1.25rem; background: white; border-radius: 12px; margin-bottom: 0.625rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow-card); }
+.type-meta { font-family: var(--font-heading); font-size: 0.75rem; color: var(--n400); min-width: 130px; flex-shrink: 0; }
+.type-sample { flex: 1; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--font-heading); font-weight: 600; font-size: 0.9375rem;
+  padding: 0.6875rem 1.5rem; border-radius: 12px;
+  border: 2px solid transparent; cursor: pointer;
+  transition: all 0.22s; white-space: nowrap; text-decoration: none;
+  line-height: 1;
+}
+.btn-primary { background: var(--p500); color: #fff; border-color: var(--p500); box-shadow: 0 2px 4px rgba(22,107,27,0.2); }
+.btn-primary:hover { background: var(--p600); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(22,107,27,0.25); }
+.btn-secondary { background: transparent; color: var(--p600); border-color: var(--p400); }
+.btn-secondary:hover { background: var(--p50); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--p600); border-color: transparent; }
+.btn-ghost:hover { background: var(--p50); }
+.btn-earth { background: var(--e500); color: #fff; border-color: var(--e500); }
+.btn-earth:hover { background: var(--e600); transform: translateY(-2px); }
+.btn-sky { background: var(--s500); color: #fff; border-color: var(--s500); }
+.btn-sky:hover { background: #1669aa; transform: translateY(-2px); }
+.btn-sm { font-size: 0.8125rem; padding: 0.5rem 1.125rem; border-radius: 8px; }
+.btn-lg { font-size: 1.0625rem; padding: 0.875rem 2rem; border-radius: 14px; }
+.btn-xl { font-size: 1.125rem; padding: 1.0625rem 2.5rem; border-radius: 16px; }
+
+/* ── Cards ── */
+.card { background: var(--n100); border-radius: 16px; box-shadow: var(--shadow-card); overflow: hidden; transition: all 0.22s; }
+.card-body { padding: 1.5rem; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.card-outlined { background: transparent; border: 1.5px solid var(--n200); box-shadow: none; }
+.card-outlined:hover { border-color: var(--p300); background: var(--p50); }
+.card-green { background: var(--p50); border: 1px solid var(--p200); }
+.card-earth { background: var(--e50); border: 1px solid var(--e200); }
+.card-elevated { background: white; box-shadow: 0 8px 24px rgba(22,107,27,0.12); }
+.card-elevated:hover { box-shadow: 0 16px 40px rgba(22,107,27,0.14); transform: translateY(-4px); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+
+/* ── Inputs ── */
+.input {
+  width: 100%; font-family: var(--font-body); font-size: 0.9375rem;
+  color: var(--n700); background: white; border: 1.5px solid var(--n200);
+  border-radius: 12px; padding: 0.6875rem 1rem; outline: none;
+  transition: all 0.12s; line-height: 1.5;
+}
+.input:focus { border-color: var(--p400); box-shadow: 0 0 0 3px rgba(78,196,78,0.18); }
+.input-error { border-color: #c0392b !important; box-shadow: 0 0 0 3px rgba(192,57,43,0.15) !important; }
+.input-success { border-color: var(--p400) !important; box-shadow: 0 0 0 3px rgba(45,168,50,0.15) !important; }
+.input-label { display: block; font-family: var(--font-heading); font-size: 0.875rem; font-weight: 600; color: var(--n800); margin-bottom: 0.375rem; }
+.input-hint { font-size: 0.8125rem; color: var(--n500); margin-top: 0.375rem; }
+.input-error-text { font-size: 0.8125rem; color: #c0392b; margin-top: 0.375rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.375rem; margin-bottom: 1rem; }
+.input-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+
+/* ── Badges ── */
+.badge { display: inline-flex; align-items: center; font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.625rem; border-radius: 9999px; }
+.badge-green { background: var(--p100); color: var(--p700); }
+.badge-earth { background: var(--e100); color: var(--e700); }
+.badge-sky { background: var(--s100); color: #0f4e82; }
+.badge-neutral { background: var(--n200); color: var(--n700); }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+
+/* ── Shadow specimens ── */
+.shadow-box {
+  background: white; border-radius: 12px; padding: 1.25rem 1.5rem;
+  font-family: var(--font-heading); font-size: 0.8rem; color: var(--n600);
+  font-weight: 500; width: 160px; text-align: center;
+}
+
+/* ── Gradient backgrounds ── */
+.gradient-chip {
+  height: 56px; border-radius: 12px; flex: 1; min-width: 140px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600;
+  color: rgba(255,255,255,0.9); text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  box-shadow: var(--shadow-card);
+}
+.chip-dark { color: var(--n600); text-shadow: none; }
+
+/* ── Divider ── */
+.divider { border: none; border-top: 1px solid var(--n200); margin: 1rem 0; }
+
+/* ── Header badge ── */
+.header-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--p100); color: var(--p700); padding: 4px 12px;
+  border-radius: 9999px; font-family: var(--font-heading); font-size: 0.75rem;
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--p500); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+
+/* ── Spacing ruler ── */
+.spacing-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+.spacing-box { background: var(--p300); border-radius: 4px; height: 20px; flex-shrink: 0; }
+.spacing-label { font-family: var(--font-heading); font-size: 0.75rem; color: var(--n600); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div style="margin-bottom: 3rem;">
+    <div class="header-chip"><span class="dot"></span>Design System v1.0</div>
+    <div class="page-title">KisanSaathi</div>
+    <div class="page-sub">Agriculture-Inspired UI Theme · Built for Indian Farmers</div>
+  </div>
+
+  <!-- COLORS -->
+  <div class="section">
+    <div class="section-label">01 — Color System</div>
+    <div class="section-title">Primary — Leaf & Forest Greens</div>
+    <div class="swatches">
+      <div class="swatch dark" style="background:#f0faf0;">50</div>
+      <div class="swatch dark" style="background:#d6f5d6;">100</div>
+      <div class="swatch dark" style="background:#aeeaae;">200</div>
+      <div class="swatch dark" style="background:#78d878;">300</div>
+      <div class="swatch" style="background:#4cc44c;">400</div>
+      <div class="swatch" style="background:#2da832;outline:3px solid #2da832;outline-offset:3px">500★</div>
+      <div class="swatch" style="background:#1f8a25;">600</div>
+      <div class="swatch" style="background:#166b1b;">700</div>
+      <div class="swatch" style="background:#0e4d12;">800</div>
+      <div class="swatch" style="background:#072a09;">900</div>
+    </div>
+
+    <div class="section-title" style="margin-top:1.5rem;">Secondary — Earth Browns</div>
+    <div class="swatches">
+      <div class="swatch dark" style="background:#faf6f0;">50</div>
+      <div class="swatch dark" style="background:#f2e8d8;">100</div>
+      <div class="swatch dark" style="background:#e3ccb0;">200</div>
+      <div class="swatch dark" style="background:#ceaa82;">300</div>
+      <div class="swatch" style="background:#b8885a;">400</div>
+      <div class="swatch" style="background:#9e6b3a;outline:3px solid #9e6b3a;outline-offset:3px">500★</div>
+      <div class="swatch" style="background:#7d5229;">600</div>
+      <div class="swatch" style="background:#5e3c1c;">700</div>
+      <div class="swatch" style="background:#3d2710;">800</div>
+      <div class="swatch" style="background:#1f1307;">900</div>
+    </div>
+
+    <div class="section-title" style="margin-top:1.5rem;">Accent — Sky Blue · Neutral Warm Grays</div>
+    <div class="swatches">
+      <div class="swatch dark" style="background:#f0f8ff;">s50</div>
+      <div class="swatch dark" style="background:#dceefb;">s100</div>
+      <div class="swatch dark" style="background:#b3d9f7;">s200</div>
+      <div class="swatch" style="background:#4aa3e8;">s400</div>
+      <div class="swatch" style="background:#2185d4;">s500★</div>
+      <div class="swatch" style="background:#0f4e82;">s700</div>
+      <div style="width:1px;background:var(--n200);align-self:stretch"></div>
+      <div class="swatch dark" style="background:#fdfcf8;">n50</div>
+      <div class="swatch dark" style="background:#f5f2ea;">n100</div>
+      <div class="swatch dark" style="background:#e8e2d4;">n200</div>
+      <div class="swatch" style="background:#8c836e;">n500</div>
+      <div class="swatch" style="background:#4a4438;">n700</div>
+      <div class="swatch" style="background:#2e2a22;">n800</div>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="section">
+    <div class="section-label">02 — Typography</div>
+    <div class="section-title">Type Scale & Font Families</div>
+
+    <div class="type-row">
+      <div class="type-meta">Display / Playfair<br>72px · 800</div>
+      <div class="type-sample" style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:var(--n800);letter-spacing:-0.03em;line-height:1.1">Kisan Saathi</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">Heading / DM Sans<br>36px · 700</div>
+      <div class="type-sample" style="font-family:var(--font-heading);font-size:2.25rem;font-weight:700;color:var(--n800);line-height:1.2">Grow Smarter</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">Subheading<br>24px · 600</div>
+      <div class="type-sample" style="font-family:var(--font-heading);font-size:1.5rem;font-weight:600;color:var(--n700)">Crop Health Monitor</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">Body / Nunito<br>16px · 400</div>
+      <div class="type-sample" style="font-family:var(--font-body);font-size:1rem;color:var(--n700)">Get real-time insights on soil moisture, weather conditions, and crop disease alerts directly on your phone.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">Small Body<br>14px · 400</div>
+      <div class="type-sample" style="font-family:var(--font-body);font-size:0.875rem;color:var(--n500)">Last updated: 2 hours ago · Source: IoT Sensors</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">Overline<br>12px · 700 caps</div>
+      <div class="type-sample" style="font-family:var(--font-heading);font-size:0.75rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--p500)">Featured Crop</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">Mono / JetBrains<br>Data values</div>
+      <div class="type-sample" style="font-family:monospace;font-size:1rem;color:var(--p700);background:var(--p50);display:inline-block;padding:4px 10px;border-radius:6px">₹ 2,840 / quintal</div>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="section">
+    <div class="section-label">03 — Buttons</div>
+    <div class="section-title">Button Variants</div>
+    <div class="row">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-earth">Earth</button>
+      <button class="btn btn-sky">Sky Blue</button>
+    </div>
+    <div class="section-title">Sizes</div>
+    <div class="row" style="align-items:center">
+      <button class="btn btn-primary btn-sm">Small</button>
+      <button class="btn btn-primary">Default</button>
+      <button class="btn btn-primary btn-lg">Large</button>
+      <button class="btn btn-primary btn-xl">Extra Large</button>
+    </div>
+    <div class="section-title">With Icons</div>
+    <div class="row">
+      <button class="btn btn-primary">🌱 Plant Crop</button>
+      <button class="btn btn-secondary">🌤️ Weather</button>
+      <button class="btn btn-earth">🌾 Harvest</button>
+      <button class="btn btn-sky">💧 Irrigation</button>
+      <button class="btn btn-ghost">📊 View Report →</button>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="section">
+    <div class="section-label">04 — Cards</div>
+    <div class="section-title">Card Variants</div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-body">
+          <div class="badge badge-green" style="margin-bottom:0.75rem">Default</div>
+          <div style="font-family:var(--font-heading);font-weight:700;font-size:1rem;color:var(--n800);margin-bottom:0.375rem">Wheat Crop Status</div>
+          <div style="font-size:0.875rem;color:var(--n500)">Field A · 4.5 acres</div>
+        </div>
+      </div>
+      <div class="card card-green">
+        <div class="card-body">
+          <div class="badge badge-green" style="margin-bottom:0.75rem">Green Tinted</div>
+          <div style="font-family:var(--font-heading);font-weight:700;font-size:1rem;color:var(--p800);margin-bottom:0.375rem">Soil Health: Good</div>
+          <div style="font-size:0.875rem;color:var(--p600)">pH 6.8 · N-P-K Balanced</div>
+        </div>
+      </div>
+      <div class="card card-earth">
+        <div class="card-body">
+          <div class="badge badge-earth" style="margin-bottom:0.75rem">Earth Tinted</div>
+          <div style="font-family:var(--font-heading);font-weight:700;font-size:1rem;color:var(--e800,#3d2710);margin-bottom:0.375rem">Market Price</div>
+          <div style="font-size:0.875rem;color:var(--e600)">Wheat ₹2,840/qtl</div>
+        </div>
+      </div>
+      <div class="card card-outlined">
+        <div class="card-body">
+          <div class="badge badge-neutral" style="margin-bottom:0.75rem">Outlined</div>
+          <div style="font-family:var(--font-heading);font-weight:700;font-size:1rem;color:var(--n800);margin-bottom:0.375rem">Weather Forecast</div>
+          <div style="font-size:0.875rem;color:var(--n500)">🌤️ 28°C · Partly cloudy</div>
+        </div>
+      </div>
+      <div class="card card-elevated">
+        <div class="card-body">
+          <div class="badge badge-sky" style="margin-bottom:0.75rem">Elevated</div>
+          <div style="font-family:var(--font-heading);font-weight:700;font-size:1rem;color:var(--n800);margin-bottom:0.375rem">Water Usage</div>
+          <div style="font-size:0.875rem;color:var(--n500)">💧 340 L today</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUTS -->
+  <div class="section">
+    <div class="section-label">05 — Inputs</div>
+    <div class="section-title">Form Controls</div>
+    <div class="input-grid">
+      <div class="form-group">
+        <label class="input-label">Crop Name</label>
+        <input class="input" placeholder="e.g. Wheat, Rice, Maize">
+        <div class="input-hint">Select or type your crop name</div>
+      </div>
+      <div class="form-group">
+        <label class="input-label">Sowing Date</label>
+        <input class="input" type="date">
+      </div>
+      <div class="form-group">
+        <label class="input-label">Mobile Number</label>
+        <input class="input input-success" value="+91 98765 43210">
+        <div style="font-size:0.8125rem;color:var(--p600);margin-top:0.375rem">✓ Verified</div>
+      </div>
+      <div class="form-group">
+        <label class="input-label">Aadhaar Number</label>
+        <input class="input input-error" placeholder="XXXX XXXX XXXX">
+        <div class="input-error-text">✗ Invalid format</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGES -->
+  <div class="section">
+    <div class="section-label">06 — Badges & Tags</div>
+    <div class="section-title">Status Badges</div>
+    <div class="row">
+      <span class="badge badge-green">🌱 Growing</span>
+      <span class="badge badge-earth">🌾 Harvest Ready</span>
+      <span class="badge badge-sky">💧 Irrigated</span>
+      <span class="badge badge-neutral">Pending</span>
+      <span class="badge badge-warning">⚠️ Low Moisture</span>
+      <span class="badge badge-danger">🚨 Disease Alert</span>
+    </div>
+  </div>
+
+  <!-- SHADOWS -->
+  <div class="section">
+    <div class="section-label">07 — Shadows</div>
+    <div class="section-title">Elevation System</div>
+    <div class="row" style="flex-wrap:wrap">
+      <div class="shadow-box" style="box-shadow:0 1px 2px rgba(22,107,27,0.06)">xs — Subtle</div>
+      <div class="shadow-box" style="box-shadow:0 2px 4px rgba(22,107,27,0.08)">sm — Cards</div>
+      <div class="shadow-box" style="box-shadow:0 4px 12px rgba(22,107,27,0.10)">md — Dropdowns</div>
+      <div class="shadow-box" style="box-shadow:0 8px 24px rgba(22,107,27,0.12)">lg — Modals</div>
+      <div class="shadow-box" style="box-shadow:0 0 20px 4px rgba(45,168,50,0.25)">glow — CTAs</div>
+    </div>
+  </div>
+
+  <!-- GRADIENTS -->
+  <div class="section">
+    <div class="section-label">08 — Gradients</div>
+    <div class="section-title">Background Gradients</div>
+    <div class="row">
+      <div class="gradient-chip chip-dark" style="background:linear-gradient(135deg,#f0faf0 0%,#fdfcf8 50%,#f5f2ea 100%)">bg-field</div>
+      <div class="gradient-chip" style="background:linear-gradient(135deg,#1f8a25,#2da832,#4cc44c)">bg-canopy</div>
+      <div class="gradient-chip" style="background:linear-gradient(135deg,#072a09,#166b1b,#2da832)">bg-hero</div>
+      <div class="gradient-chip" style="background:linear-gradient(135deg,#5e3c1c,#9e6b3a)">bg-earth</div>
+      <div class="gradient-chip chip-dark" style="background:linear-gradient(135deg,#f2e8d8,#f0faf0)">bg-sunrise</div>
+      <div class="gradient-chip chip-dark" style="background:linear-gradient(180deg,#dceefb,#f0f8ff)">bg-sky</div>
+    </div>
+  </div>
+
+  <!-- SPACING -->
+  <div class="section">
+    <div class="section-label">09 — Spacing</div>
+    <div class="section-title">4px Base Grid</div>
+    <div>
+      <div class="spacing-row"><div class="spacing-box" style="width:4px"></div><span class="spacing-label">1 · 4px</span></div>
+      <div class="spacing-row"><div class="spacing-box" style="width:8px"></div><span class="spacing-label">2 · 8px</span></div>
+      <div class="spacing-row"><div class="spacing-box" style="width:12px"></div><span class="spacing-label">3 · 12px</span></div>
+      <div class="spacing-row"><div class="spacing-box" style="width:16px"></div><span class="spacing-label">4 · 16px</span></div>
+      <div class="spacing-row"><div class="spacing-box" style="width:24px"></div><span class="spacing-label">6 · 24px</span></div>
+      <div class="spacing-row"><div class="spacing-box" style="width:32px"></div><span class="spacing-label">8 · 32px</span></div>
+      <div class="spacing-row"><div class="spacing-box" style="width:48px"></div><span class="spacing-label">12 · 48px</span></div>
+      <div class="spacing-row"><div class="spacing-box" style="width:64px"></div><span class="spacing-label">16 · 64px</span></div>
+      <div class="spacing-row"><div class="spacing-box" style="width:96px"></div><span class="spacing-label">24 · 96px</span></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <hr class="divider" style="margin-top:3rem">
+  <div style="text-align:center;font-family:var(--font-heading);font-size:0.8rem;color:var(--n400);padding:1rem 0">
+    KisanSaathi Design System · Theme v1.0 · Built for Final Year Project
+  </div>
+
+</div>
+</body>
+</html>
